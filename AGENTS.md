@@ -31,16 +31,18 @@ Figure out which one you are doing before anything else:
 - **Template work:** adding, porting or changing a feature in
   `feature_template` itself. All rules below apply.
 
-Branches (`main` and `feature_template` are protected against force-push and
-deletion):
+Repositories and branches:
 
-- `main` — the released template and the default branch: what people download
-  and fork. Never commit to it directly. It only receives tested states of
-  `feature_template`, through a pull request (`ADDING-FEATURES-WORKFLOW.md`
-  step 14).
-- `feature_template` — the development branch. Every reusable feature
+- `TobiasStill/ar-module-template`, branch `main` — the main repository and the
+  released template: what people download and fork. Only its owner can merge
+  there. It receives tested states through a pull request
+  (`ADDING-FEATURES-WORKFLOW.md` step 14).
+- `working-on-democracy/ar-module-template`, a fork of it. Its `main` is the bridge
+  for those pull requests; never commit to it directly.
+- `feature_template` — the development branch, in that fork. Every reusable feature
   ever universalized lives here. This is the branch to work on if the task is
-  "add/port/document a feature."
+  "add/port/document a feature." A clone of the main repository doesn't contain
+  it: a contribution from there is a pull request against `main`.
 - `<Name>_module`, `<Name>_production` branches (e.g. `Jakob_module`,
   `Gyumin_production`), `abv-*` / `augmented-bahnhofsviertel`, and `sound-player`,
   `proximity-effekte`, `zwischen-basis`, `host-light-scale`, `ai-asset-tools`,
@@ -138,13 +140,14 @@ src/ArOverlay.vue              AR Overlay feature (Vue, not an A-Frame component
 examples/*.html                copy-paste reference markup per feature, never compiled/served
 examples/assets/, examples/image-targets/  generated demo files; never scanned; copied into src/ when a project uses them
 guides/*-FEATURE-GUIDE.md      one guide per feature: setup, attributes, internals, incompatibilities
-cross-feature-reference-docs/  docs spanning multiple features, not owned by any one (render-order/transparency, asset compression, headless AR testing, scene placement, build & export, architecture, tool introductions)
+cross-feature-reference-docs/  docs spanning multiple features, not owned by any one (render-order/transparency, asset compression, headless AR testing, debugging on the phone, scene placement, build & export, architecture, tool introductions)
 lib/                            host/preview plumbing — not edited by a project fork; includes gltf-meshopt-setup.ts.
                                dev:ar/build:ar run 8frame 1.5.0 (lib/vendor/), the host runs 8frame 1.3.0 (three r137) —
                                verify three.js-version-sensitive behaviour (colorSpace/encoding, opaque sorting, PMREM) against the host
 scripts/compress-assets.ts     `npm run compress-assets` — interactive mesh/texture compression tool
 scripts/generate-demo-assets.ts  generates the demo files and mirror-shard's shards.json from code
 scripts/dev-qr-code.ts         Vite plugin: prints the network URL as a QR code in dev:ar
+scripts/dev-console-relay.ts   Vite plugin: console of every device (phones too) → terminal + dev-console.log, dev servers only
 scripts/used-components.ts     scan behind automatic component registration (virtual:used-components in vite.config.ts)
 uncompressed-assets/            gitignored, local-only; pristine originals kept by compress-assets.ts
 *.md (repo root)                general, not-feature-specific docs (this file, workflow, catalog, README, quick-start)
@@ -260,6 +263,13 @@ uncompressed-assets/            gitignored, local-only; pristine originals kept 
   phone, run `dev:ar` headless with a fake camera video per
   `cross-feature-reference-docs/HEADLESS-AR-TESTING-GUIDE.md`, and state
   what that could not verify (device motion/SLAM, real-GPU performance).
+- **A problem on the phone: read `dev-console.log` first.** While a dev
+  server runs, every browser that opens a preview (phones included) sends
+  its console output there (`scripts/dev-console-relay.ts`): warnings and
+  errors also in the terminal. Reset per server start, ignored by Git. If
+  it's empty, ask the user to reproduce the problem with the dev server
+  running. Cable-based remote debugging per device:
+  `cross-feature-reference-docs/DEBUGGING-ON-THE-PHONE-GUIDE.md`.
 - **Never mesh/texture-compress an asset that's already compressed** —
   always compress from the pristine original in `uncompressed-assets/`
   (via `npm run compress-assets`, never by hand-invoking `gltfpack`
