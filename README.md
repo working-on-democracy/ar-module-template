@@ -75,6 +75,14 @@ Worktree und im Haupt-Checkout `ar-module-template`) die Modelle der Läufe
 rund 10 GB. Protokoll, Zustand und Fotos der Läufe sind noch da, abspielen mit
 `--replay` lassen sich diese Läufe aber nicht mehr. Die Caches entstehen beim nächsten
 Lauf neu. Details stehen in `sandbox-runs/LIESMICH-AUFGERAEUMT.md`.
+
+Außerdem ausgelagert nach kDrive (`IdeaProjects-Auslagerung/`), nach `rclone check`
+lokal gelöscht: `generated-assets/` aus dem Haupt-Checkout (Sloyd-Rohdownloads,
+Ausgangsbilder, Entwicklungsstufen; zurückholen mit
+`rclone copy kdrive:IdeaProjects-Auslagerung/ar-module-template/generated-assets generated-assets`).
+Im geleerten Ordner liegt eine Notiz `LIESMICH-AUSGELAGERT.md`. Weitere Ordner
+(`sandbox-replays/`, `sandbox-objects/`, `generated-assets/` dieses Worktrees und die
+alten Projektordner in `augmented-bahnhofsviertel/`) folgen nach demselben Muster.
 Die AR-Testszene (`npm run dev:ar`) erreicht die Sandbox über den Vite-Server
 (`PLANT_SANDBOX=http://host:port`, sonst Port 5180) und zeigt danach die Pflanze
 live über `GET /api/plant`, mit den Zeichnungen aus `GET /api/strokes`. Einrichten,
