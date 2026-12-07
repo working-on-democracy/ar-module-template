@@ -82,6 +82,7 @@ src/, lib/            AR-module template baseline; src/ArModule.vue = the AR tes
 guides/, examples/    guide + example for grain-shimmer (the only template feature kept)
 sandbox-runs/         gitignored: run folders + shared caches: fuse-cache (prepared models for glb-fuse), copy-cache (results of the
                       copy steps, keyed by input content + step; runs look there first, the objects page fills it ahead)
+                      (on the MacBook, glb/ of all runs and both caches were deleted on 2026-12-07 to free space; see README)
 sandbox-replays/      gitignored: recordings for the replay app (npm run replay-export)
 sandbox-objects/      gitignored: new objects (sources, Sloyd files, working versions, variants, katalog.json); never commit
 ```

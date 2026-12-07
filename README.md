@@ -68,6 +68,13 @@ Ein neuer Lauf beginnt mit der **Pflanzszene**, im Viewer oder in der AR-Testsze
 je nachdem, wo zuerst gepflanzt wird. Sie wählt einen Seed von 0 bis 99 und
 speichert eine Datei, mit der `--values` denselben Lauf noch einmal startet. Ablauf
 und Regeln stehen im Leitfaden [`sandbox/docs/PFLANZMODUS.md`](sandbox/docs/PFLANZMODUS.md).
+
+**Aufgeräumt am 07.12.2026:** Auf dem MacBook wurden in `sandbox-runs/` (in diesem
+Worktree und im Haupt-Checkout `ar-module-template`) die Modelle der Läufe
+(`<Lauf>/glb/`) und die Caches `fuse-cache/` und `copy-cache/` gelöscht, zusammen
+rund 10 GB. Protokoll, Zustand und Fotos der Läufe sind noch da, abspielen mit
+`--replay` lassen sich diese Läufe aber nicht mehr. Die Caches entstehen beim nächsten
+Lauf neu. Details stehen in `sandbox-runs/LIESMICH-AUFGERAEUMT.md`.
 Die AR-Testszene (`npm run dev:ar`) erreicht die Sandbox über den Vite-Server
 (`PLANT_SANDBOX=http://host:port`, sonst Port 5180) und zeigt danach die Pflanze
 live über `GET /api/plant`, mit den Zeichnungen aus `GET /api/strokes`. Einrichten,
